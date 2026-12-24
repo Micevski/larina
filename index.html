@@ -56,14 +56,6 @@ body.gate,.gate #app{height:100%}
 .brand h1{font-size:20px;font-weight:500;margin-top:8px;white-space:nowrap}
 .split:not(:has(.film)) .brand{background:#fff;color:var(--black);padding:12px 22px}
 .split .langs{position:absolute;z-index:1;right:14px;top:12px;color:var(--black)}
-@media(max-width:600px){
-  .split{flex-direction:column;height:auto;min-height:0}
-  .brand{position:static;transform:none;background:#fff;color:var(--black);text-align:left;padding:14px 20px 12px}
-  .brand .logo{flex-direction:row;gap:10px;font-size:30px}.brand .logo svg{width:38px;height:38px}
-  .door{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr) 36%;align-content:center;column-gap:12px;padding:26px 20px 34px}
-  .door svg{grid-area:1/2/4/3;margin:0;align-self:center;max-height:200px}
-  .door h2,.door p,.door span{grid-column:1}
-}
 
 /* service pages */
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -120,8 +112,49 @@ footer h2{font-size:22px}
 @media(prefers-reduced-motion:reduce){.door *,.door::after{transition:none!important}.door.film:hover video{transform:none}}
 .hero.film .wrap{min-height:clamp(440px,60vw,620px);grid-template-columns:1fr;align-items:end}
 .door.film{justify-content:flex-end}
-@media(min-width:601px){.split:has(.film:last-child) .langs{color:#fff}}
-@media(max-width:600px){.door.film{display:flex;min-height:300px}}
+.split:has(.film:last-child) .langs{color:#fff}
+
+/* ===== PHONES ===== */
+.tabs,.dial{display:none}
+@media(max-width:600px){
+  body{font-size:18px}
+  /* start screen: two tall columns, side by side */
+  .first{min-height:100svh}
+  .split{min-height:520px}
+  .door{padding:190px 14px 18px}
+  .door h2{font-size:clamp(23px,6.9vw,29px)}
+  .door p{font-size:16px;line-height:1.35;min-height:5.4em;margin:8px 0 10px}
+  .door span{align-self:stretch;text-align:center;padding:12px 6px}
+  .brand{top:34px}.brand .logo{font-size:30px;gap:6px}.brand .logo svg{width:56px;height:56px}.brand h1{margin-top:5px}
+  /* clear dark area for the logo, video below it */
+  .door.film video{top:92px;height:calc(100% - 92px)}
+  .door.film::before{background:linear-gradient(#101828 92px,#10182859 230px,#10182859 45%,#101828e0 82%)}
+  .split .langs{right:4px;top:2px}
+  /* the light moves between the halves, since there is no hover */
+  .door.film::after{animation:glow 4s ease-in-out infinite alternate}
+  .door.film.enamel::after{animation-direction:alternate-reverse}
+  /* tap: the chosen half opens to full width */
+  .go .door{flex-grow:0;padding-inline:0;transition:flex-grow .42s ease,padding .42s ease}
+  .go .door.on{flex-grow:1}.go .on::after{animation:none;opacity:0}
+  .go .brand,.go .langs,.go h2,.go p,.go span{opacity:0;transition:opacity .12s}
+  /* service pages */
+  html{scroll-padding-top:122px}
+  .bar .wrap{min-height:56px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr}
+  .tabs a{display:grid;place-items:center;min-height:46px;padding:4px 8px;text-align:center;text-decoration:none;font-size:17px;line-height:1.1;color:var(--soft);border-top:1px solid var(--line);border-bottom:3px solid transparent}
+  .tabs [aria-current]{color:var(--ink);font-weight:800;border-bottom-color:var(--ink)}
+  .hero.film .wrap{min-height:58svh;padding-top:40px}
+  .hero.film .words{padding-bottom:30px;align-self:end}
+  .hero p{font-size:20px;margin:12px 0 0}
+  .hero small,.hero .tel{display:none}
+  .goods{margin-top:18px}.goods li{grid-template-columns:72px minmax(0,1fr);gap:16px;padding:12px 0}.goods svg{width:72px;height:72px}
+  .other{display:none}
+  .dial{display:flex;justify-content:center;align-items:baseline;gap:12px;position:fixed;z-index:6;inset:auto 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--cloth);color:#fff;text-decoration:none;font-size:18px;line-height:1.2}
+  .dial b{font-size:22px;font-variant-numeric:lining-nums;white-space:nowrap}
+  .site footer{padding-bottom:90px}
+}
+@keyframes glow{from{opacity:0}to{opacity:.6}}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){.door.film::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -206,7 +239,8 @@ const PHONE='+389 00 000 000',EMAIL='info@example.com',MAP='https://www.google.c
 /* ===== PHOTOS ===== put file names here, in the order of the captions; '' leaves a grey space */
 const PHOTOS={workwear:['','',''],laundry:['','','']};
 
-/* ===== BACKGROUND VIDEOS ===== mp4 next to index.html, plus a .jpg of the same name shown while it loads; '' keeps the drawing */
+/* ===== BACKGROUND VIDEOS ===== '' keeps the drawing.
+   Each video needs four files: name.mp4 and name.jpg (wide), name-m.mp4 and name-m.jpg (tall, for the start screen on phones) */
 const VIDEOS={workwear:'workwear.mp4',laundry:'laundry.mp4'};
 
 /* ===== RELATED COMPANIES (footer) =====
@@ -256,7 +290,9 @@ const say=v=>typeof v==='string'?v:v[lang]??v[DEFAULT];
 const app=document.getElementById('app'),SERVICES=['workwear','laundry'],MAT={workwear:'cloth',laundry:'enamel'};
 const current=()=>SERVICES.find(s=>location.hash.slice(1).split('-')[0]===s);
 const film=s=>VIDEOS[s]?' film':'';
-const back=s=>VIDEOS[s]?`<video src="${VIDEOS[s]}" poster="${VIDEOS[s].replace('.mp4','.jpg')}" ${matchMedia('(prefers-reduced-motion:reduce)').matches?'':'autoplay'} muted loop playsinline preload="auto" aria-hidden="true"></video>`:ART[s];
+const phone=matchMedia('(max-width:600px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const back=(s,tall)=>{if(!VIDEOS[s])return ART[s];const v=VIDEOS[s].replace('.mp4',tall&&phone.matches?'-m.mp4':'.mp4');
+  return `<video src="${v}" poster="${v.replace('.mp4','.jpg')}" ${still.matches?'':'autoplay'} muted loop playsinline preload="auto" aria-hidden="true"></video>`};
 const demo=t=>`<div class="demo">${t.demo}</div>`;
 const langs=t=>`<div class="langs" role="group" aria-label="${t.langs}">${Object.entries(TEXT).map(([k,l])=>`<button type="button" id="lang-${k}" data-lang="${k}" lang="${k}" aria-label="${l.name}" aria-pressed="${k===lang}">${l.short}</button>`).join('')}</div>`;
 const tel=`<a class="tel" href="tel:${PHONE.replace(/ /g,'')}">${PHONE}</a>`;
@@ -265,11 +301,12 @@ const foot=t=>`<footer><div class="wrap">${PARTNERS.length?`<h2>${t.partners}</h
   return `<li>${c.logo?`<img src="${c.logo}" alt="">`:''}<b>${c.url?`<a href="${c.url}">${n}</a>`:n}</b>${say(c.about)}</li>`}).join('')}</ul>`:''}<p class="fine">© 2026 ${t.brand}</p></div></footer>`;
 
 const gate=t=>`<div class="first">${demo(t)}<main class="split"><div class="brand"><div class="logo">${LOGO}${t.brand}</div><h1>${t.ask}</h1></div>${langs(t)}${SERVICES.map(s=>
-  `<a class="door ${MAT[s]}${film(s)}" href="#${s}">${back(s)}<h2>${t[s].title}</h2><p>${t[s].short}</p><span>${t.enter}</span></a>`).join('')}</main></div>`+foot(t);
+  `<a class="door ${MAT[s]}${film(s)}" href="#${s}">${back(s,1)}<h2>${t[s].title}</h2><p>${t[s].short}</p><span>${t.enter}</span></a>`).join('')}</main></div>`+foot(t);
 
 const site=(t,s)=>{const x=t[s],o=SERVICES.find(k=>k!==s);
 return demo(t)+`<header class="bar"><div class="wrap"><a class="logo" href="#">${LOGO}${t.brand}</a>
-  <nav aria-label="${t.menu}">${Object.entries(t.nav).map(([k,l])=>`<a href="#${s}-${k}">${l}</a>`).join('')}</nav>${langs(t)}</div></header><main>
+  <nav aria-label="${t.menu}">${Object.entries(t.nav).map(([k,l])=>`<a href="#${s}-${k}">${l}</a>`).join('')}</nav>${langs(t)}</div>
+  <div class="tabs">${SERVICES.map(k=>`<a href="#${k}"${k===s?' aria-current="page"':''}>${t[k].title}</a>`).join('')}</div></header><main>
 <div class="hero ${MAT[s]}${film(s)}"><div class="wrap"><div class="words"><h1>${x.hero}</h1><p>${x.heroText}</p><small>${t.callUs}</small>${tel}</div>${back(s)}</div></div>
 <section id="${s}-offer"><div class="wrap"><div class="side"><h2>${x.offer}</h2><p>${x.offerText}</p></div>
   <ul class="goods">${x.items.map(([h,p],i)=>`<li>${mini(GOODS[s][i])}<div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ul></div></section>
@@ -278,7 +315,7 @@ return demo(t)+`<header class="bar"><div class="wrap"><a class="logo" href="#">$
 <section id="${s}-about"><div class="wrap side"><h2>${t.aboutTitle}</h2><p>${t.aboutText}</p></div></section>
 <section id="${s}-contact" class="call"><div class="wrap side"><h2>${t.contactTitle}</h2><div><p>${t.contactText}</p>${tel}
   <dl><dt>${t.labels.email}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd><dt>${t.labels.address}</dt><dd>${t.address} (<a href="${MAP}">${t.map}</a>)</dd><dt>${t.labels.hours}</dt><dd>${t.hours}</dd></dl></div></div></section>
-<div class="other ${MAT[o]}"><div class="wrap">${t.also}<br><a href="#${o}">${t[o].title}</a></div></div></main>`+foot(t)};
+<div class="other ${MAT[o]}"><div class="wrap">${t.also}<br><a href="#${o}">${t[o].title}</a></div></div></main>`+foot(t)+`<a class="dial" href="tel:${PHONE.replace(/ /g,'')}">${t.contactTitle} <b>${PHONE}</b></a>`};
 
 let shown;
 const draw=()=>{const s=current(),t=merge(TEXT[DEFAULT],TEXT[lang]);
@@ -291,6 +328,9 @@ const route=()=>{if((current()||'gate')!==shown)draw();
 app.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;
   lang=b.dataset.lang;try{localStorage.setItem('lars-group-lang',lang)}catch{}
   const y=scrollY;draw();scrollTo(0,y);document.getElementById('lang-'+lang).focus({preventScroll:true})});
+app.addEventListener('click',e=>{const d=e.target.closest('.door');if(!d||!phone.matches||still.matches)return;
+  e.preventDefault();d.classList.add('on');d.parentElement.classList.add('go');setTimeout(()=>{location.hash=d.hash},420)});
+phone.addEventListener('change',()=>{if(!current())draw()});
 addEventListener('hashchange',route);
 route();
 }
