@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ларина | Работна облека и индустриско перење</title>
+<title>Ларс Груп | Работна облека и индустриско перење</title>
 <meta name="description" content="Шиеме работна облека и нудиме индустриско перење за фирми.">
 <meta name="robots" content="noindex"><!-- demo: remove this line when the site goes live -->
-<meta property="og:title" content="Ларина">
+<meta property="og:title" content="Ларс Груп">
 <meta property="og:description" content="Работна облека и индустриско перење за фирми.">
-<meta property="og:image" content="https://micevski.github.io/larina/workwear.jpg">
-<meta property="og:url" content="https://micevski.github.io/larina/">
+<meta property="og:image" content="https://micevski.github.io/lars-group/workwear.jpg">
+<meta property="og:url" content="https://micevski.github.io/lars-group/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ svg{display:block}:focus-visible{outline:3px solid currentColor;outline-offset:3
 .chalk{filter:url(#chalk)}
 
 /* logo (placeholder): replace the drawing in LOGO with the real one */
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:30px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.logo{display:flex;white-space:nowrap;align-items:center;gap:10px;text-decoration:none;font-size:30px;font-weight:800;line-height:1;letter-spacing:-.01em}
 .logo svg{width:38px;height:38px;flex:none}
 .langs{display:flex;gap:2px}
 .langs button{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font:500 17px "Alegreya Sans",sans-serif;cursor:pointer}
@@ -136,7 +136,7 @@ footer h2{font-size:22px}
 const DEFAULT='mk';
 const TEXT={
 mk:{
-  short:'МК',name:'Македонски',brand:'Ларина',
+  short:'МК',name:'Македонски',brand:'Ларс Груп',
   demo:'Демо верзија. Текстовите и контактите се привремени.',
   ask:'Што ви треба?',langs:'Јазик',menu:'Мени',enter:'Погледнете',
   nav:{offer:'Понуда',steps:'Нарачка',gallery:'Фотографии',about:'За нас',contact:'Контакт'},
@@ -168,7 +168,7 @@ mk:{
     galleryTitle:'Од пералницата',photos:['Пералницата','Машините','Спакувани алишта']}
 },
 en:{
-  short:'EN',name:'English',brand:'Larina',
+  short:'EN',name:'English',brand:'Lars Group',
   demo:'Demo version. Text and contact details are temporary.',
   ask:'What do you need?',langs:'Language',menu:'Menu',enter:'Take a look',
   nav:{offer:'What we do',steps:'How it works',gallery:'Photos',about:'About us',contact:'Contact'},
@@ -249,7 +249,7 @@ laundry:[
 /* ===== LANGUAGE ===== */
 const merge=(a,b)=>b===undefined?a:Array.isArray(a)?a.map((x,i)=>merge(x,b[i])):typeof a==='object'?Object.fromEntries(Object.keys(a).map(k=>[k,merge(a[k],b[k])])):b;
 let lang=DEFAULT;
-try{const s=localStorage.getItem('larina-lang');if(s&&Object.hasOwn(TEXT,s))lang=s}catch{}
+try{const s=localStorage.getItem('lars-group-lang');if(s&&Object.hasOwn(TEXT,s))lang=s}catch{}
 const say=v=>typeof v==='string'?v:v[lang]??v[DEFAULT];
 
 /* ===== PAGES ===== */
@@ -289,7 +289,7 @@ const route=()=>{if((current()||'gate')!==shown)draw();
   const el=document.getElementById(location.hash.slice(1));
   if(el)el.scrollIntoView();else scrollTo(0,0)};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;
-  lang=b.dataset.lang;try{localStorage.setItem('larina-lang',lang)}catch{}
+  lang=b.dataset.lang;try{localStorage.setItem('lars-group-lang',lang)}catch{}
   const y=scrollY;draw();scrollTo(0,y);document.getElementById('lang-'+lang).focus({preventScroll:true})});
 addEventListener('hashchange',route);
 route();

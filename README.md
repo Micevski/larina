@@ -1,4 +1,4 @@
-# Larina
+# Lars Group
 
 Static demo site: one `index.html`, two background videos and their preview images. No build step.
 
