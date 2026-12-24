@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ларина | Работна облека и индустриско перење</title>
+<meta name="description" content="Шиеме работна облека и нудиме индустриско перење за фирми.">
+<meta name="robots" content="noindex"><!-- demo: remove this line when the site goes live -->
+<meta property="og:title" content="Ларина">
+<meta property="og:description" content="Работна облека и индустриско перење за фирми.">
+<meta property="og:image" content="https://micevski.github.io/larina/workwear.jpg">
+<meta property="og:url" content="https://micevski.github.io/larina/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --cloth:#2b4778;--enamel:#d3d7d5;--black:#1b1d1f;
+  --bg:light-dark(#fff,#17191b);--ink:light-dark(#1b1d1f,#ecebe7);--soft:light-dark(#55595c,#adb0b0);--line:light-dark(#c9cccb,#3b3f42);--slot:light-dark(#e6e8e7,#25292b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "Alegreya Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul{list-style:none}
+h1,h2{font-weight:800;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,58px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:22px;font-weight:700;line-height:1.2}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+svg{display:block}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+
+/* the two materials */
+.cloth{color:#fff;background:repeating-linear-gradient(116deg,#0000 0 2px,#ffffff12 2px 3px),repeating-linear-gradient(26deg,#0000 0 3px,#0000001c 3px 4px),var(--cloth)}
+.enamel{color:var(--black);background:linear-gradient(100deg,#ffffff70,#fff0 38%,#0000000d 80%),var(--enamel)}
+.chalk{filter:url(#chalk)}
+
+/* logo (placeholder): replace the drawing in LOGO with the real one */
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:30px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.logo svg{width:38px;height:38px;flex:none}
+.langs{display:flex;gap:2px}
+.langs button{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font:500 17px "Alegreya Sans",sans-serif;cursor:pointer}
+.langs [aria-pressed=true]{font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.demo{background:var(--black);color:#e4e4e0;font-size:15px;line-height:1.3;padding:4px 20px;text-align:center}
+
+/* start screen */
+body.gate,.gate #app{height:100%}
+.first{min-height:100%;display:flex;flex-direction:column}
+.split{flex:1 0 auto;height:0;min-height:560px;display:flex;position:relative}
+.door{flex:1 1 0;display:flex;flex-direction:column;position:relative;text-decoration:none;padding:128px clamp(22px,4vw,60px) clamp(24px,3.4vw,44px)}
+.door svg{flex:1 1 0;min-height:0;width:100%;margin-bottom:22px}
+.door h2{font-size:clamp(30px,4vw,48px)}
+.door p{max-width:34ch;margin:8px 0 12px}
+.door span{align-self:flex-start;justify-self:start;border:2px solid;padding:9px 20px;font-weight:700;line-height:1.2;transition:background .3s,color .3s}
+.door:focus-visible{outline-offset:-24px}
+/* the logo sits on the line between the halves, its own gap on that line */
+.brand{position:absolute;z-index:1;left:50%;top:26px;transform:translateX(-50%);color:#fff;text-align:center;pointer-events:none}
+.brand .logo{flex-direction:column;gap:8px;font-size:34px}.brand .logo svg{width:72px;height:72px}
+.brand h1{font-size:20px;font-weight:500;margin-top:8px;white-space:nowrap}
+.split:not(:has(.film)) .brand{background:#fff;color:var(--black);padding:12px 22px}
+.split .langs{position:absolute;z-index:1;right:14px;top:12px;color:var(--black)}
+@media(max-width:600px){
+  .split{flex-direction:column;height:auto;min-height:0}
+  .brand{position:static;transform:none;background:#fff;color:var(--black);text-align:left;padding:14px 20px 12px}
+  .brand .logo{flex-direction:row;gap:10px;font-size:30px}.brand .logo svg{width:38px;height:38px}
+  .door{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr) 36%;align-content:center;column-gap:12px;padding:26px 20px 34px}
+  .door svg{grid-area:1/2/4/3;margin:0;align-self:center;max-height:200px}
+  .door h2,.door p,.door span{grid-column:1}
+}
+
+/* service pages */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:0 22px;min-height:64px}
+.bar .logo{flex:none}
+nav{display:flex;flex-wrap:wrap;margin-left:auto}
+nav a{padding:8px 10px;text-decoration:none}nav a:hover{text-decoration:underline}
+@media(max-width:820px){nav{display:none}.bar .langs{margin-left:auto}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px;padding-block:72px 0}
+.hero .words{padding-bottom:56px;align-self:center}
+.hero p{font-size:22px;line-height:1.4;max-width:36ch;margin:18px 0 26px}
+.hero svg{width:100%;height:clamp(300px,42vw,460px);margin-bottom:-34px}
+.hero{overflow:hidden}
+.tel{font-variant-numeric:lining-nums;font-size:clamp(26px,3vw,34px);font-weight:800;white-space:nowrap}
+.hero small{display:block;font-size:17px}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr;padding-top:60px}.hero .words{padding:0}.hero svg{height:290px}}
+section{padding-block:clamp(44px,6vw,76px)}
+section+section{padding-top:0}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px 48px}
+.goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;margin-top:30px;border-bottom:1px solid var(--line)}
+.goods li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:center;border-top:1px solid var(--line);padding:16px 0}
+.goods svg{width:104px;height:104px}.goods p{color:var(--soft);margin-top:4px;line-height:1.4}
+.how{padding-left:1.3em}.how li{padding:0 0 12px 8px}.how li::marker{font-weight:800}
+.how b{font-weight:700}
+.photos{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;margin-top:26px}
+figure{margin:0;display:flex;flex-direction:column}figure:first-child{grid-row:span 2}
+figure div,figure img{flex:1;width:100%;min-height:170px;background:var(--slot);object-fit:cover;display:block}
+figcaption{font-size:17px;color:var(--soft);padding-top:5px}
+.call dl{margin:18px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px}dt{color:var(--soft)}dd{margin:0}
+@media(max-width:760px){.side,.goods{grid-template-columns:1fr}.photos{grid-template-columns:1fr 1fr}figure:first-child{grid-area:auto/span 2}figure:first-child div{min-height:240px}.goods li{grid-template-columns:84px minmax(0,1fr)}.goods svg{width:84px;height:84px}}
+.other{display:block}.other .wrap{padding-block:30px}.other a{font-size:clamp(24px,3vw,32px);font-weight:800}
+footer{font-size:17px;padding-block:36px 28px}
+footer h2{font-size:22px}
+.cos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 40px;margin:14px 0 34px}
+.cos img{height:44px;max-width:150px;object-fit:contain;margin-bottom:6px;display:block}
+.cos b{display:block;font-size:19px}.cos li{color:var(--soft)}.cos b{color:var(--ink)}
+.fine{color:var(--soft)}
+/* video background: replaces the drawing when a file is set in VIDEOS */
+.film{color:#fff;background:#1a2230;isolation:isolate;position:relative;overflow:hidden}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cloth.film video{object-position:44%}
+.film::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#101828a6,#10182859 38%,#10182873 55%,#101828d9)}
+/* both halves are dimmed; the one under the mouse lights up, the other goes darker */
+.door.film::after{content:"";position:absolute;inset:0;z-index:-1;background:#0b111c;opacity:.38;transition:opacity .35s}
+.door.film video{transition:transform .8s ease}
+@media(hover:hover){
+  .split:has(.door:hover) .film::after{opacity:.62}
+  .split .door.film:hover::after{opacity:0}
+  .door.film:hover video{transform:scale(1.035)}
+  .door.film:hover span{background:#fff;border-color:#fff;color:var(--black)}
+}
+.split .door.film:focus-visible::after{opacity:0}
+@media(hover:none){.door.film::after{opacity:.12}}
+@media(prefers-reduced-motion:reduce){.door *,.door::after{transition:none!important}.door.film:hover video{transform:none}}
+.hero.film .wrap{min-height:clamp(440px,60vw,620px);grid-template-columns:1fr;align-items:end}
+.door.film{justify-content:flex-end}
+@media(min-width:601px){.split:has(.film:last-child) .langs{color:#fff}}
+@media(max-width:600px){.door.film{display:flex;min-height:300px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 0 0 3.3"/><feComposite in="d" operator="in"/></filter></svg>
+<div id="app"></div>
+
+<script>
+{
+/* ===== TEXT =====
+   To add a language, copy the "en" block, change its code (sq, sr, de...), "short" and "name", and translate.
+   Its button appears by itself. Anything left out is shown in the default language. */
+const DEFAULT='mk';
+const TEXT={
+mk:{
+  short:'МК',name:'Македонски',brand:'Ларина',
+  demo:'Демо верзија. Текстовите и контактите се привремени.',
+  ask:'Што ви треба?',langs:'Јазик',menu:'Мени',enter:'Погледнете',
+  nav:{offer:'Понуда',steps:'Нарачка',gallery:'Фотографии',about:'За нас',contact:'Контакт'},
+  callUs:'Јавете се за цена и рок',photo:'фотографија',
+  aboutTitle:'За нас',
+  aboutText:'Тука ќе стои приказната на сопственикот: како почнала работата, кој работи во фирмата и за кого работат најмногу.',
+  contactTitle:'Јавете се',
+  contactText:'Кажете ни што ви треба и колку парчиња или килограми, па ќе се договориме.',
+  labels:{address:'Адреса',email:'Е-пошта',hours:'Работно време'},
+  address:'2305 Зрновци',map:'види на мапа',hours:'понеделник до петок, 8 до 16 часот',
+  also:'Работиме и:',partners:'Поврзани компании',
+  workwear:{
+    title:'Работна облека',short:'Шиеме комбинезони, униформи и заштитна облека.',
+    hero:'Шиеме работна облека за фирми',
+    heroText:'За мајстори, фабрики, кујни и ординации. Со ваше лого, во ваши големини.',
+    offer:'Што шиеме',offerText:'Ако го нема на списокот, прашајте. Шиеме и по донесен примерок.',
+    items:[['Комбинезони и јакни','За градежници, работилници и фабрики.'],['Флуоресцентни елеци','И јакни и панталони со рефлектирачки ленти.'],['Готварски блузи','Со престилки и униформи за келнери.'],['Медицински униформи','И мантили за ординации и аптеки.'],['Везено или печатено лого','На нова облека или на онаа што веќе ја имате.'],['Поправки','Скинати џебови, патенти, скратување.']],
+    stepsTitle:'Како оди нарачката',
+    steps:[['Се договараме.','Модел, материјал, боја, големини и број на парчиња.'],['Шиеме примерок.','Го пробувате и кажувате што да смениме.'],['Ја шиеме нарачката.','Почнуваме откако ќе го одобрите примерокот.'],['Ви ја доставуваме.','Спакувана по вработен, со име на секој пакет.']],
+    galleryTitle:'Од работилницата',photos:['Работилницата','Готова нарачка','Везење лого']},
+  laundry:{
+    title:'Индустриско перење',short:'Переме, сушиме и пегламе за фирми.',
+    hero:'Индустриско перење за фирми',
+    heroText:'За хотели, ресторани, ординации и фабрики. Вие ги носите алиштата, ние ги враќаме чисти.',
+    offer:'Што правиме',offerText:'Переме постелнина, крпи, чаршафи за маса, работна облека и униформи. За друго, прашајте.',
+    items:[['Перење','Во индустриски машини, и за поголеми количини.'],['Сушење','И кога надвор врне.'],['Пеглање','Постелнина и чаршафи за маса, на валјак.'],['Пакување','Свиткано, средено и подготвено за користење.']],
+    stepsTitle:'Како оди перењето',
+    steps:[['Се договараме.','Што переме, колку килограми и колку често.'],['Ги примаме алиштата.','Ги делиме по вид, боја и материјал.'],['Переме, сушиме и пегламе.','Со програма според материјалот.'],['Ви ги враќаме.','Чисти и спакувани, во договорениот рок.']],
+    galleryTitle:'Од пералницата',photos:['Пералницата','Машините','Спакувани алишта']}
+},
+en:{
+  short:'EN',name:'English',brand:'Larina',
+  demo:'Demo version. Text and contact details are temporary.',
+  ask:'What do you need?',langs:'Language',menu:'Menu',enter:'Take a look',
+  nav:{offer:'What we do',steps:'How it works',gallery:'Photos',about:'About us',contact:'Contact'},
+  callUs:'Call for a quote',photo:'photo',
+  aboutTitle:'About us',
+  aboutText:'The owner\'s story goes here: how the business started, who works here and who they usually work for.',
+  contactTitle:'Call us',
+  contactText:'Tell us what you need and how many pieces or kilos, and we will sort it out.',
+  labels:{address:'Address',email:'Email',hours:'Open'},
+  address:'2305 Zrnovci, North Macedonia',map:'see map',hours:'Monday to Friday, 8:00 to 16:00',
+  also:'We also do:',partners:'Related companies',
+  workwear:{
+    title:'Workwear',short:'We sew overalls, uniforms and protective clothing.',
+    hero:'We sew workwear for businesses',
+    heroText:'For tradespeople, factories, kitchens and clinics. With your logo, in your sizes.',
+    offer:'What we sew',offerText:'If you do not see it here, ask. We can also sew from a sample you bring.',
+    items:[['Overalls and work jackets','For builders, workshops and factories.'],['Hi-vis vests','Plus jackets and trousers with reflective tape.'],['Chef jackets','With aprons and uniforms for waiting staff.'],['Medical uniforms','And lab coats for clinics and pharmacies.'],['Embroidered or printed logo','On new clothing or on what you already have.'],['Repairs','Torn pockets, zips, shortening.']],
+    stepsTitle:'How an order works',
+    steps:[['We agree on the details.','Model, fabric, colour, sizes and quantity.'],['We sew a sample.','You try it on and tell us what to adjust.'],['We sew the order.','We start once you approve the sample.'],['We deliver to you.','Packed per employee, with a name on each pack.']],
+    galleryTitle:'From the workshop',photos:['The workshop','A finished order','Embroidering a logo']},
+  laundry:{
+    title:'Industrial laundry',short:'We wash, dry and iron for businesses.',
+    hero:'Industrial laundry for businesses',
+    heroText:'For hotels, restaurants, clinics and factories. Drop off the laundry, get it back clean.',
+    offer:'What we do',offerText:'We wash bed linen, towels, tablecloths, workwear and uniforms. For anything else, ask.',
+    items:[['Washing','In industrial machines, for larger loads too.'],['Drying','Even when it is raining outside.'],['Ironing','Bed linen and tablecloths on a flatwork ironer.'],['Packing','Folded, tidy and ready to use.']],
+    stepsTitle:'How it works',
+    steps:[['We agree on the details.','What we wash, how many kilos and how often.'],['We take in the laundry.','We sort it by type, colour and fabric.'],['We wash, dry and iron.','On a programme suited to the fabric.'],['We return it.','Clean and packed, on the agreed day.']],
+    galleryTitle:'From the laundry',photos:['The laundry','The machines','Packed laundry']}
+}};
+
+/* ===== CONTACT (same in every language) ===== */
+const PHONE='+389 00 000 000',EMAIL='info@example.com',MAP='https://www.google.com/maps/search/?api=1&query=Zrnovci';
+
+/* ===== PHOTOS ===== put file names here, in the order of the captions; '' leaves a grey space */
+const PHOTOS={workwear:['','',''],laundry:['','','']};
+
+/* ===== BACKGROUND VIDEOS ===== mp4 next to index.html, plus a .jpg of the same name shown while it loads; '' keeps the drawing */
+const VIDEOS={workwear:'workwear.mp4',laundry:'laundry.mp4'};
+
+/* ===== RELATED COMPANIES (footer) =====
+   One line per company. url and logo are optional; an empty list hides the block.
+   name and about take one text for all languages, or one per language as below. */
+const PARTNERS=[
+  {name:{mk:'Компанија 1',en:'Company 1'},about:{mk:'Дејност на компанијата',en:'What the company does'},url:'',logo:''},
+  {name:{mk:'Компанија 2',en:'Company 2'},about:{mk:'Дејност на компанијата',en:'What the company does'},url:'',logo:''},
+  {name:{mk:'Компанија 3',en:'Company 3'},about:{mk:'Дејност на компанијата',en:'What the company does'},url:'',logo:''},
+];
+
+/* ===== LOGO ===== placeholder: one circle in two halves, cloth and drum */
+const LOGO='<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M30.500 4a28 28 0 0 0 0 56zM33.500 4a28 28 0 0 1 0 56v-9a19 19 0 0 0 0-38z"/></svg>';
+
+/* ===== DRAWINGS ===== */
+const svg=(box,p,c='')=>`<svg viewBox="${box}" class="${c}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ART={
+workwear:svg('0 14 300 300',`<g stroke-width="2.6"><path d="M125 38 78 57c-20 14-29 40-36 84-5 34-9 66-13 97l31 7 33-112c2 44-1 88-4 130q61 7 122 0c-3-42-6-86-4-130l33 112 31-7c-4-31-8-63-13-97-7-44-16-70-36-84l-47-19"/><path d="M125 38q25-9 50 0l14 24-29 14-10-19-10 19-29-14z"/><path d="M127 41q23 12 46 0M150 57v209M89 244q61 7 122 0"/><path d="M80 57c10 24 13 48 13 76M220 57c-10 24-13 48-13 76M32 221l33 7M268 221l-33 7"/><path d="M103 113h35v11l-17 8-18-8zM162 113h35v11l-18 8-17-8zM105 127v36h31v-36M164 127v36h31v-36"/><path d="M100 193l14 45M200 193l-14 45"/></g>
+  <g stroke-width="1.7" stroke-dasharray="5 4"><path d="M157 70v172M86 90q32 7 60 5M214 90q-32 7-60 5M92 250q58 6 116 0M105 193l14 45M195 193l-14 45"/></g>
+  <g stroke-width="2"><circle cx="153.500" cy="90" r="2.600"/><circle cx="153.500" cy="125" r="2.600"/><circle cx="153.500" cy="160" r="2.600"/><circle cx="153.500" cy="195" r="2.600"/><circle cx="153.500" cy="230" r="2.600"/></g>
+  <g stroke-width="1.500"><path d="M89 290h122M89 283v14M211 283v14M288 40v224M281 40h14M281 264h14"/></g><g fill="currentColor" stroke="none" font-family="Alegreya Sans,sans-serif" font-size="17"><text x="143" y="308">58</text><text x="268" y="158">74</text></g>`,'chalk'),
+laundry:svg('0 4 300 310',`<g stroke-width="2.200"><path d="M46 36h188v246H46zM46 36l24-20h188l-24 20M258 16v246l-24 20M46 82h188l24-20"/><path d="M54 282v10h18v-10M208 282v10h18v-10M250 268v8l-10 9"/><circle cx="138" cy="178" r="74"/><circle cx="138" cy="178" r="66"/><circle cx="138" cy="178" r="49"/><path d="M212 160h9v36h-9M66 156h-9v44h9M57 178h9"/><path d="M58 48h44v22H58zM116 48h46v22h-46z"/><circle cx="184" cy="59" r="8"/><path d="M184 51v8"/></g>
+  <g stroke-width="1.200"><path d="M58 63h44M122 55h22M122 61h30M97 156q40-26 82 0M92 178h92M97 200q41 26 82 0M108 139q30 14 60 0M108 217q30-14 60 0M64 262h40v12H64zM70 262v12M76 262v12M82 262v12M88 262v12M94 262v12M241 100l10-8M241 110l10-8M241 120l10-8M241 130l10-8M241 140l10-8"/><path d="M46 305h188M46 299v12M234 299v12M26 36v246M20 36h12M20 282h12"/></g>
+  <circle cx="213" cy="59" r="8" fill="#b3202a" stroke="#b3202a"/>`)};
+const mini=p=>svg('0 0 120 120',p).replace('fill="none"','fill="none" stroke-width="1.8"'),D='stroke-dasharray="4 3" stroke-width="1.2"';
+const GOODS={
+workwear:[
+ `<path d="M43 9l4 27M77 9l-4 27M50 8l3 28M70 8l-3 28M42 36h36l2 22c5 4 6 10 7 18l5 36H67l-7-36-7 36H28l5-36c1-8 2-14 7-18zM40 58h40M52 41h16v11H52zM60 58v18"/><path ${D} d="M38 72q8 1 11-9M82 72q-8 1-11-9M30 106h22M68 106h22"/>`,
+ `<path d="M44 10l-15 8c5 16 3 28-4 38v55h70V56c-7-10-9-22-4-38l-15-8-16 34zM60 44v67M25 68h70M25 78h70M25 92h70M25 102h70"/><path ${D} d="M57 50v14M63 50v14"/>`,
+ `<path d="M46 13L27 22c-8 14-11 36-14 60l14 3 9-34v60h48V51l9 34 14-3c-3-24-6-46-14-60l-19-9q-14 7-28 0zM46 13l2-5q12 4 24 0l2 5M48 18l26 30v63M14 74l14 3M106 74l-14 3"/><g stroke-width="1.500"><circle cx="52" cy="50" r="2"/><circle cx="67" cy="50" r="2"/><circle cx="52" cy="66" r="2"/><circle cx="67" cy="66" r="2"/><circle cx="52" cy="82" r="2"/><circle cx="67" cy="82" r="2"/></g>`,
+ `<path d="M45 11L24 21 14 48l17 7 5-10v66h48V45l5 10 17-7-10-27-21-10-15 25zM45 11q15 5 30 0M64 50h15v17H64zM41 80h15v20H41zM64 80h15v20H64zM69 46v10"/><path ${D} d="M49 13l11 17 11-17M17 44l16 6M103 44l-16 6M38 107h44"/>`,
+ `<circle cx="58" cy="66" r="44"/><circle cx="58" cy="66" r="38"/><path d="M53 22v-8h10v8M50 14h16"/><path d="M41 85q7-2 9-14l3-23h20v37M42 82l5 4M45 79l5 4M47 74l6 4M48 69l6 3M49 64l6 3M50 59l6 3M52 53l5 3M70 53l6-3M70 58l6-3M70 63l6-3M70 68l6-3M70 73l6-3M70 78l6-3M70 84l6-3"/><path d="M112 40L82 78M112 40q-5 24-16 21T88 86" stroke-width="1.300"/>`,
+ `<path d="M37 9h46l8 102H67l-7-62-7 62H29zM36 19h48M60 19v30M42 19q0 12-8 14M78 19q0 12 8 14M49 8v12M71 8v12"/><path d="M67 62l17-2 2 19-17 2z"/><path ${D} d="M64 59l22-3 3 26-22 3zM31 105h22M68 105h22"/>`],
+laundry:[
+ `<path d="M24 9h72v98H24zM24 29h72M30 107v5h9v-5M81 107v5h9v-5M31 14h19v10H31zM56 19h16"/><circle cx="84" cy="19" r="4"/><circle cx="60" cy="67" r="29"/><circle cx="60" cy="67" r="21"/><path d="M89 60h4v14h-4M43 60q17-9 34 0M40 69h40M44 78q16 9 32 0" />`,
+ `<path d="M26 7h68v104H26zM26 22h68M32 12h14M32 91h56v14H32zM52 98h16"/><circle cx="60" cy="56" r="29"/><circle cx="60" cy="56" r="24"/><path d="M85 48q8 8 0 16M44 48q8-6 16 0t16 0M44 57q8-6 16 0t16 0M44 66q8-6 16 0t16 0"/><circle cx="84" cy="14.500" r="3.500"/>`,
+ `<path d="M8 28h14v82H8zM98 28h14v82H98zM22 40h76M22 62h76M22 40q-5 11 0 22M98 40q-5 11 0 22M22 72h76v7H22zM32 62q-4 14 4 20l-8 26h56l6-26q-6-6-3-20M12 36h6M102 36h6"/><path stroke-width="1.200" d="M44 84l-5 20M58 84l-2 20M72 84l1 20"/>`,
+ `<path d="M22 88q-6-9 0-18h74q6 9 0 18zM24 70q-6-9 0-18h70q6 9 0 18M26 52q-6-9 0-18h66q6 9 0 18M22 88h76M34 79h62M36 61h56M38 43h52"/><path d="M56 34v54M62 34v54M59 34q-16-16-18-6t18 6q16-16 18-6t-18 6l-6 9M59 34l7 9"/><path stroke-width="1.2" d="M12 98h96"/>`]};
+
+/* ===== LANGUAGE ===== */
+const merge=(a,b)=>b===undefined?a:Array.isArray(a)?a.map((x,i)=>merge(x,b[i])):typeof a==='object'?Object.fromEntries(Object.keys(a).map(k=>[k,merge(a[k],b[k])])):b;
+let lang=DEFAULT;
+try{const s=localStorage.getItem('larina-lang');if(s&&Object.hasOwn(TEXT,s))lang=s}catch{}
+const say=v=>typeof v==='string'?v:v[lang]??v[DEFAULT];
+
+/* ===== PAGES ===== */
+const app=document.getElementById('app'),SERVICES=['workwear','laundry'],MAT={workwear:'cloth',laundry:'enamel'};
+const current=()=>SERVICES.find(s=>location.hash.slice(1).split('-')[0]===s);
+const film=s=>VIDEOS[s]?' film':'';
+const back=s=>VIDEOS[s]?`<video src="${VIDEOS[s]}" poster="${VIDEOS[s].replace('.mp4','.jpg')}" ${matchMedia('(prefers-reduced-motion:reduce)').matches?'':'autoplay'} muted loop playsinline preload="auto" aria-hidden="true"></video>`:ART[s];
+const demo=t=>`<div class="demo">${t.demo}</div>`;
+const langs=t=>`<div class="langs" role="group" aria-label="${t.langs}">${Object.entries(TEXT).map(([k,l])=>`<button type="button" id="lang-${k}" data-lang="${k}" lang="${k}" aria-label="${l.name}" aria-pressed="${k===lang}">${l.short}</button>`).join('')}</div>`;
+const tel=`<a class="tel" href="tel:${PHONE.replace(/ /g,'')}">${PHONE}</a>`;
+
+const foot=t=>`<footer><div class="wrap">${PARTNERS.length?`<h2>${t.partners}</h2><ul class="cos">${PARTNERS.map(c=>{const n=say(c.name);
+  return `<li>${c.logo?`<img src="${c.logo}" alt="">`:''}<b>${c.url?`<a href="${c.url}">${n}</a>`:n}</b>${say(c.about)}</li>`}).join('')}</ul>`:''}<p class="fine">© 2026 ${t.brand}</p></div></footer>`;
+
+const gate=t=>`<div class="first">${demo(t)}<main class="split"><div class="brand"><div class="logo">${LOGO}${t.brand}</div><h1>${t.ask}</h1></div>${langs(t)}${SERVICES.map(s=>
+  `<a class="door ${MAT[s]}${film(s)}" href="#${s}">${back(s)}<h2>${t[s].title}</h2><p>${t[s].short}</p><span>${t.enter}</span></a>`).join('')}</main></div>`+foot(t);
+
+const site=(t,s)=>{const x=t[s],o=SERVICES.find(k=>k!==s);
+return demo(t)+`<header class="bar"><div class="wrap"><a class="logo" href="#">${LOGO}${t.brand}</a>
+  <nav aria-label="${t.menu}">${Object.entries(t.nav).map(([k,l])=>`<a href="#${s}-${k}">${l}</a>`).join('')}</nav>${langs(t)}</div></header><main>
+<div class="hero ${MAT[s]}${film(s)}"><div class="wrap"><div class="words"><h1>${x.hero}</h1><p>${x.heroText}</p><small>${t.callUs}</small>${tel}</div>${back(s)}</div></div>
+<section id="${s}-offer"><div class="wrap"><div class="side"><h2>${x.offer}</h2><p>${x.offerText}</p></div>
+  <ul class="goods">${x.items.map(([h,p],i)=>`<li>${mini(GOODS[s][i])}<div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ul></div></section>
+<section id="${s}-steps"><div class="wrap side"><h2>${x.stepsTitle}</h2><ol class="how">${x.steps.map(([h,p])=>`<li><b>${h}</b> ${p}</li>`).join('')}</ol></div></section>
+<section id="${s}-gallery"><div class="wrap"><h2>${x.galleryTitle}</h2><div class="photos">${x.photos.map((c,i)=>`<figure>${PHOTOS[s][i]?`<img src="${PHOTOS[s][i]}" alt="${c}">`:'<div></div>'}<figcaption>${c}${PHOTOS[s][i]?'':` (${t.photo})`}</figcaption></figure>`).join('')}</div></div></section>
+<section id="${s}-about"><div class="wrap side"><h2>${t.aboutTitle}</h2><p>${t.aboutText}</p></div></section>
+<section id="${s}-contact" class="call"><div class="wrap side"><h2>${t.contactTitle}</h2><div><p>${t.contactText}</p>${tel}
+  <dl><dt>${t.labels.email}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd><dt>${t.labels.address}</dt><dd>${t.address} (<a href="${MAP}">${t.map}</a>)</dd><dt>${t.labels.hours}</dt><dd>${t.hours}</dd></dl></div></div></section>
+<div class="other ${MAT[o]}"><div class="wrap">${t.also}<br><a href="#${o}">${t[o].title}</a></div></div></main>`+foot(t)};
+
+let shown;
+const draw=()=>{const s=current(),t=merge(TEXT[DEFAULT],TEXT[lang]);
+  document.documentElement.lang=lang;document.body.className=s?'site':'gate';
+  app.innerHTML=s?site(t,s):gate(t);
+  for(const v of app.querySelectorAll('video')){v.muted=true;if(v.autoplay)v.play().catch(()=>{})}shown=s||'gate'};
+const route=()=>{if((current()||'gate')!==shown)draw();
+  const el=document.getElementById(location.hash.slice(1));
+  if(el)el.scrollIntoView();else scrollTo(0,0)};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;
+  lang=b.dataset.lang;try{localStorage.setItem('larina-lang',lang)}catch{}
+  const y=scrollY;draw();scrollTo(0,y);document.getElementById('lang-'+lang).focus({preventScroll:true})});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
